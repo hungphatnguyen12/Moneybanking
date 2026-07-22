@@ -19,7 +19,7 @@
             width: 100%;
             max-width: 100%;
             overflow-x: hidden !important;
-            touch-action: pan-y; /* Chỉ cho phép cuộn/vuốt dọc */
+            touch-action: pan-y;
         }
 
         body {
@@ -39,7 +39,7 @@
             position: absolute;
             width: 100%;
             height: 100%;
-            transform: rotate(45deg); /* Góc 45 độ: Trục từ Trên-Trái chéo xuống Dưới-Phải */
+            transform: rotate(45deg);
             z-index: 1;
             pointer-events: none;
         }
@@ -65,7 +65,6 @@
             animation: shining 3s ease-in-out infinite;
         }
 
-        /* Tọa độ sao băng luôn bắt đầu từ bên trái (âm) lướt vào trong */
         .shooting-star:nth-child(1)  { top: -20%; left: -30%; animation-delay: 0s;   animation-duration: 2.2s; }
         .shooting-star:nth-child(2)  { top: 10%;  left: -10%; animation-delay: 1.2s; animation-duration: 3.1s; }
         .shooting-star:nth-child(3)  { top: 40%;  left: -20%; animation-delay: 2.1s; animation-duration: 2.0s; }
@@ -106,21 +105,67 @@
             position: relative;
         }
 
+        /* --- THANH NÚT TAB CHUYỂN MB / MOMO --- */
+        .method-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 10px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #a1a1aa;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Active MB Bank -> Xanh Dương MB */
+        .tab-btn.active.mb {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+        }
+
+        /* Active MoMo -> Màu Hồng Phấn Chuẩn Mẫu (#f472b6) */
+        .tab-btn.active.momo {
+            background: #f472b6;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(244, 114, 182, 0.6);
+        }
+
         .avatar {
-            width: 50px;
-            height: 50px;
-            background: #27272a;
+            width: 54px;
+            height: 54px;
+            background: #18181b;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 8px auto;
-            font-size: 20px;
             border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            transition: border-color 0.25s;
+            font-size: 26px;
         }
 
         .name { font-size: 18px; font-weight: 700; color: #ffffff; margin-bottom: 2px; letter-spacing: 0.2px; }
-        .bank { font-size: 13px; color: #a1a1aa; margin-bottom: 12px; font-weight: 400; }
+        .bank { font-size: 13px; color: #3b82f6; margin-bottom: 12px; font-weight: 600; transition: color 0.25s; }
+
+        body.momo-mode .bank { color: #f472b6 !important; }
 
         .stk-box, .stk-box *, .stk-number {
             background: rgba(0, 0, 0, 0.6);
@@ -132,21 +177,30 @@
         }
 
         .stk-box {
-            border: 1px dashed rgba(255, 255, 255, 0.25);
+            border: 1px dashed rgba(59, 130, 246, 0.4);
             padding: 9px;
             margin-bottom: 12px;
             letter-spacing: 1px;
+            transition: border-color 0.25s;
+        }
+
+        body.momo-mode .stk-box {
+            border-color: rgba(244, 114, 182, 0.5) !important;
         }
 
         .input-container {
             display: flex;
             align-items: center;
             background: rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(34, 197, 94, 0.5);
+            border: 1px solid rgba(59, 130, 246, 0.6);
             border-radius: 10px;
             padding: 6px 12px;
             margin-bottom: 6px;
-            transition: border-color 0.2s;
+            transition: border-color 0.25s;
+        }
+
+        body.momo-mode .input-container {
+            border-color: rgba(244, 114, 182, 0.7) !important;
         }
 
         .input-container.invalid { border-color: rgba(239, 68, 68, 0.8) !important; }
@@ -155,14 +209,20 @@
             flex: 1;
             background: transparent;
             border: none;
-            color: #22c55e;
+            color: #3b82f6;
             font-family: 'Inter', sans-serif;
             font-size: 17px;
             font-weight: 800;
             text-align: center;
             outline: none;
-            text-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
             min-width: 0;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+
+        body.momo-mode .input-container input {
+            color: #f472b6 !important;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.4) !important;
         }
 
         .input-container.invalid input {
@@ -171,7 +231,16 @@
         }
 
         .input-container input::placeholder { color: #71717a; font-size: 12.5px; font-weight: 500; }
-        .currency-symbol { color: #22c55e; font-size: 18px; font-weight: 800; margin-left: 4px; }
+        
+        .currency-symbol {
+            color: #3b82f6;
+            font-size: 18px;
+            font-weight: 800;
+            margin-left: 4px;
+            transition: color 0.25s;
+        }
+
+        body.momo-mode .currency-symbol { color: #f472b6 !important; }
         .input-container.invalid .currency-symbol { color: #ef4444 !important; }
 
         .error-msg {
@@ -191,7 +260,7 @@
             padding-bottom: 4px;
             margin-bottom: 12px;
             scrollbar-width: none;
-            touch-action: pan-x; /* Cho phép lướt ngang mượt mà đối với hàng nút */
+            touch-action: pan-x;
         }
         
         .quick-amounts::-webkit-scrollbar { display: none; }
@@ -212,10 +281,16 @@
         }
 
         .quick-btn:active {
-            background: #22c55e;
-            color: #000000;
-            border-color: #22c55e;
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
             transform: scale(0.95);
+        }
+
+        body.momo-mode .quick-btn:active {
+            background: #f472b6 !important;
+            color: #ffffff !important;
+            border-color: #f472b6 !important;
         }
 
         @keyframes fadeIn {
@@ -290,7 +365,12 @@
             cursor: pointer;
             box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
             z-index: 99;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
+        }
+
+        body.momo-mode .calc-toggle-btn {
+            background: linear-gradient(135deg, #f472b6, #ec4899) !important;
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.6) !important;
         }
 
         .calc-toggle-btn svg { width: 26px; height: 26px; fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -332,7 +412,9 @@
         }
 
         .calc-screen .prev-calc { font-size: 12px; color: #71717a; min-height: 16px; overflow: hidden; }
-        .calc-screen .curr-calc { font-size: 24px; font-weight: 700; color: #22c55e; word-wrap: break-word; overflow-x: auto; }
+        .calc-screen .curr-calc { font-size: 24px; font-weight: 700; color: #3b82f6; word-wrap: break-word; overflow-x: auto; transition: color 0.25s; }
+
+        body.momo-mode .calc-screen .curr-calc { color: #f472b6 !important; }
 
         .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
@@ -343,13 +425,15 @@
         }
 
         .calc-btn:active { background: #3f3f46; }
-        .calc-btn.operator { background: #3b82f6; color: #ffffff; }
-        .calc-btn.operator:active { background: #2563eb; }
+        .calc-btn.operator { background: #3b82f6; color: #ffffff; transition: background 0.25s; }
+        body.momo-mode .calc-btn.operator { background: #f472b6 !important; }
+
         .calc-btn.clear { background: #ef4444; color: #ffffff; }
-        .calc-btn.equal { background: #22c55e; color: #ffffff; grid-column: span 2; }
+        .calc-btn.equal { background: #3b82f6; color: #ffffff; grid-column: span 2; transition: background 0.25s; }
+        body.momo-mode .calc-btn.equal { background: #f472b6 !important; }
     </style>
 </head>
-<body>
+<body class="mb-mode">
 
     <!-- Bão sao băng lung linh bay từ góc trên trái xuống phải dưới -->
     <div class="night">
@@ -363,12 +447,30 @@
     </div>
 
     <div class="card">
-        <div class="avatar">💳</div>
+        <!-- TAB CHUYỂN MB BANK / MOMO -->
+        <div class="method-tabs">
+            <button class="tab-btn active mb" id="tabMB" onclick="switchMethod('MB')">
+                <span>🏛️ MB BANK</span>
+            </button>
+            <button class="tab-btn momo" id="tabMOMO" onclick="switchMethod('MOMO')">
+                <span>🌸 MOMO</span>
+            </button>
+        </div>
+
+        <div class="avatar" id="methodAvatar">
+            <!-- SVG LOGO MB BANK -->
+            <svg id="mbLogoSvg" viewBox="0 0 100 100" style="width:34px; height:34px; fill:#3b82f6;">
+                <path d="M50,10 L62,38 L93,38 L67,57 L77,87 L50,68 L23,87 L33,57 L7,38 L38,38 Z"></path>
+            </svg>
+            <!-- ICON HOA ANH ĐÀO 🌸 DÙNG CHO MOMO (NÉT TƯƠI ĐẸP KHÔNG LO LỖI IMAGE) -->
+            <span id="momoFlowerIcon" style="display:none; line-height: 1;">🌸</span>
+        </div>
+        
         <div class="name">NGUYEN HUNG PHAT</div>
-        <div class="bank">Ngân hàng MB Bank</div>
+        <div class="bank" id="bankName">Ngân hàng MB Bank</div>
         
         <div class="stk-box">
-            STK: <span class="stk-number">39793979357</span>
+            STK: <span class="stk-number" id="stkDisplay">39793979357</span>
         </div>
         
         <div class="input-container" id="inputContainer">
@@ -453,7 +555,7 @@
         </div>
     </div>
 
-    <!-- AUDIO KA-CHING TRÊN GITHUB CỦA BẠN -->
+    <!-- AUDIO KA-CHING TRÊN GITHUB -->
     <audio id="kaChingAudio" preload="auto" src="ka-ching.mp3"></audio>
 
     <script>
@@ -464,7 +566,14 @@
         const downloadBtn = document.getElementById('downloadBtn');
         const kaChingAudio = document.getElementById('kaChingAudio');
 
-        // ÂM LƯỢNG KA-CHING = 1/2 TIẾNG GỐC (50%)
+        const tabMB = document.getElementById('tabMB');
+        const tabMOMO = document.getElementById('tabMOMO');
+        const bankName = document.getElementById('bankName');
+        const stkDisplay = document.getElementById('stkDisplay');
+        const mbLogoSvg = document.getElementById('mbLogoSvg');
+        const momoFlowerIcon = document.getElementById('momoFlowerIcon');
+
+        let currentMethod = 'MB';
         kaChingAudio.volume = 0.5;
 
         let audioCtx = null;
@@ -478,7 +587,6 @@
             }
         }
 
-        /* --- TIẾNG BẤM TÍT PHÍM --- */
         function playBeepSound() {
             try {
                 initAudio();
@@ -495,7 +603,6 @@
             } catch (e) {}
         }
 
-        /* --- PHÁT FILE KA-CHING (ÂM LƯỢNG 1/2) --- */
         function playCashSound() {
             try {
                 kaChingAudio.currentTime = 0;
@@ -505,8 +612,46 @@
         }
 
         function updateQR(cleanNumber) {
-            const qrUrl = `https://img.vietqr.io/image/MB-39793979357-compact.png?accountName=NGUYEN%20HUNG%20PHAT&amount=${cleanNumber}&addInfo=Chuyen%20Tien%20Den%20Nguyen%20Hung%20Phat`;
+            let qrUrl = '';
+            if (currentMethod === 'MB') {
+                qrUrl = `https://img.vietqr.io/image/MB-39793979357-compact.png?accountName=NGUYEN%20HUNG%20PHAT&amount=${cleanNumber}&addInfo=Chuyen%20Tien%20Den%20Nguyen%20Hung%20Phat`;
+            } else {
+                qrUrl = `https://img.vietqr.io/image/970422-0909676949-compact.png?accountName=NGUYEN%20HUNG%20PHAT&amount=${cleanNumber}&addInfo=Chuyen%20Tien%20MoMo%20Nguyen%20Hung%20Phat`;
+            }
             document.getElementById('qrCode').src = qrUrl;
+        }
+
+        function switchMethod(method) {
+            playBeepSound();
+            currentMethod = method;
+
+            if (method === 'MB') {
+                document.body.classList.remove('momo-mode');
+                document.body.classList.add('mb-mode');
+                tabMB.classList.add('active');
+                tabMOMO.classList.remove('active');
+                bankName.innerText = 'Ngân hàng MB Bank';
+                stkDisplay.innerText = '39793979357';
+                mbLogoSvg.style.display = 'block';
+                momoFlowerIcon.style.display = 'none';
+            } else {
+                document.body.classList.remove('mb-mode');
+                document.body.classList.add('momo-mode');
+                tabMOMO.classList.add('active');
+                tabMB.classList.remove('active');
+                bankName.innerText = 'Ví Điện Tử MoMo';
+                stkDisplay.innerText = '0909676949';
+                mbLogoSvg.style.display = 'none';
+                momoFlowerIcon.style.display = 'inline-block';
+            }
+
+            let currentVal = inputEl.value;
+            if (currentVal) {
+                let num = parseRawValue(currentVal);
+                updateQR(num >= 2000 ? num.toString() : '0');
+            } else {
+                updateQR('0');
+            }
         }
 
         function parseRawValue(valStr) {
@@ -578,9 +723,9 @@
             const qrImg = document.getElementById('qrCode');
             const currentAmount = inputEl.value.trim();
             
-            let fileName = 'Ma QR Chuyen Tien.png';
+            let fileName = `Ma QR ${currentMethod} Chuyen Tien.png`;
             if (currentAmount) {
-                fileName = `Ma QR Chuyen Tien ${currentAmount}d.png`;
+                fileName = `Ma QR ${currentMethod} ${currentAmount}d.png`;
             }
 
             try {
